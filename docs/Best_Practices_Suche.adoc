@@ -1,4 +1,4 @@
 Sehr geehrte Damen und Herren,
 
-Sie finden die Implementierungsunterstützung für Best Practices \in der Suche im VZD auf GitHub Pages unter:
-[https://gematik.github.io/api-vzd/search]
+Sie finden die Implementierungsunterstützung für Best Practices in der Suche im VZD auf GitHub Pages unter:
+https://gematik.github.io/api-vzd/search
