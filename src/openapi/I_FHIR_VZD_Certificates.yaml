@@ -2,7 +2,10 @@ openapi: 3.0.1
 info:
   title: I_FHIR_VZD_Certificates
   description: REST Schnittstelle zum Abruf von Zertifikaten.
-  version: 0.1.5
+  version: 0.1.6
+  # Änderungen in Version 0.1.6
+  #   - Suchparameter professionOID als Array deklariert, um mehrere OIDs UND-verknüpft zu suchen.
+  #
   # Änderungen in Version 0.1.5
   #   - Suchparameter und Rückgabe um ldapUid ergänzt
   #
@@ -83,10 +86,14 @@ paths:
             type: string
         - name: professionOID
           in: query
-          description: Erlaubt die Suche mit Hilfe des Attributs professionOID.
-            Der Verzeichniseintrag wird selektiert, wenn die angegebene professionOID im Attribut professionOID (array) des Zertifikatseintrags enthalten ist.
+          description: Erlaubt die Suche mit Hilfe des Attributs, mehrfache Angabe möglich, professionOID.
+            Der Verzeichniseintrag wird selektiert, wenn alle angegebenen professionOID im Attribut professionOID (array) des Zertifikatseintrags enthalten sind.
           schema:
-            type: string
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
         - name: entryType
           in: query
           description: Erlaubt die Suche mit Hilfe des Attributs entryType.
