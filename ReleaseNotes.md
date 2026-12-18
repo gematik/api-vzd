@@ -1,7 +1,14 @@
 <img align="right" width="250" height="47" src="images/gematik_logo.svg"/> <br/>    
  
 # Release Notes api-vzd
- 
+
+## Umstellung auf FHIR Implementation Guide (2026-12-18)
+
+### changed
+
+- Die Dokumentation des Verzeichnisdienstes wird als FHIR Implementation Guide mit dem HL7 IG Publisher erstellt. Die AsciiDoc-Dokumente in `docs` verweisen auf die Seiten des Implementation Guide.
+- Die Release Notes des FHIR-Pakets und der Dokumente stehen in [input/pagecontent/release-notes.md](input/pagecontent/release-notes.md).
+
 ## Release 1.6.3-0 (2023-09-01)
  
 ### added

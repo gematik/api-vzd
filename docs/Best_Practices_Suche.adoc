@@ -1,5 +1,10 @@
-Sehr geehrte Damen und Herren,
+= FHIR VZD Best Practices für die Suche
 
-Sie finden die Implementierungsunterstützung für Best Practices in der Suche im VZD auf GitHub Pages unter:
+[IMPORTANT]
+====
+Dieses Dokument wurde in den Implementation Guide des Verzeichnisdienstes (VZD) überführt und wird hier nicht mehr gepflegt.
 
-https://gematik.github.io/api-vzd/search
+Aktuelle Fassung: https://gematik.de/fhir/directory/fhir-vzd-search-best-practices.html[FHIR VZD Best Practices für die Suche]
+
+Frühere AsciiDoc-Fassungen sind in der Git-Historie und über die Tags dieses Repositorys verfügbar.
+====
