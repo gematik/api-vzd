@@ -1,0 +1,60 @@
+name: Build Implementation Guide
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ig:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install SUSHI and Jekyll
+        run: |
+          npm install -g fsh-sushi@3.17.0
+          gem install jekyll
+
+      - name: Download IG Publisher
+        run: |
+          mkdir -p input-cache
+          curl -sSL https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar
+
+      - name: Run SUSHI
+        run: sushi .
+
+      # The gematik IG template renders PlantUML diagrams and therefore runs
+      # scripts; the IG Publisher only builds it once it is marked as trusted.
+      - name: Build Implementation Guide
+        run: java -Xmx6g -jar input-cache/publisher.jar -ig . -no-sushi -trust-template "https://github.com/gematik/fhir2-ig-template"
+
+      - name: Upload Implementation Guide
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: implementation-guide
+          path: output/
+          retention-days: 7
