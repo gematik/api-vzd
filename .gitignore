@@ -1,8 +1,21 @@
 *.dtmp
+# IG Publisher build output
+output/
+temp/
+template/
+input-cache/
 src/fhir/output
 src/fhir/temp
 src/fhir/template
 src/fhir/input-cache
+fsh-generated/data/
+fsh-generated/includes/
+**/fsh-index.*
+.index.db
+.index.json
+# legacy validation script (scripts/validate.sh)
+scripts/downloaded_validation_script.sh
+validation_results/
 *.bkp
 ### JetBrains template
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider

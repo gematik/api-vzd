@@ -8,12 +8,16 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'src/fhir/**'
+      - 'input/fsh/**'
+      - 'sushi-config.yaml'
+      - 'validator/**'
       - '.github/**'
   pull_request:
     branches: [ main ]
     paths:
-      - 'src/fhir/**'
+      - 'input/fsh/**'
+      - 'sushi-config.yaml'
+      - 'validator/**'
       - '.github/**'
   workflow_call:
     secrets:
@@ -45,12 +49,12 @@ jobs:
       - name: Validate Resource Status
         uses: patrick-werner/fhir-resource-status-check@1.2.1
         with:
-          folder: './src/fhir/fsh-generated/resources/'
+          folder: './fsh-generated/resources/'
 
       - name: Firely.Terminal (GitHub Actions)
         uses: FirelyTeam/firely-terminal-pipeline@v0.11.7
         with:
-          PATH_TO_CONFORMANCE_RESOURCES: src/fhir/fsh-generated/resources/
+          PATH_TO_CONFORMANCE_RESOURCES: fsh-generated/resources/
           # PATH_TO_QUALITY_CONTROL_RULES: qc/custom
           DOTNET_VALIDATION_ENABLED: true
           JAVA_VALIDATION_ENABLED: true
@@ -62,12 +66,12 @@ jobs:
             -language de
             -jurisdiction de
             -display-issues-are-warnings
-            -advisor-file src/fhir/validator/advisor.json
-            -resolution-context file:src/fhir/fsh-generated/resources/
+            -advisor-file validator/advisor.json
+            -resolution-context file:fsh-generated/resources/
           SIMPLIFIER_USERNAME: ${{ secrets.SIMPLIFIER_USERNAME }}
           SIMPLIFIER_PASSWORD: ${{ secrets.SIMPLIFIER_PASSWORD }}
           SUSHI_ENABLED: true
-          SUSHI_OPTIONS: src/fhir/
+          SUSHI_OPTIONS: ./
           SUSHI_VERSION: 3.17.0
           EXPECTED_FAILS: VALIDATION_CONFORMANCE_DOTNET
 
@@ -101,5 +105,5 @@ jobs:
         with:
           committer_name: GitHub Actions Bot
           committer_email: ActionBot@github.com
-          add: src/fhir/fsh-generated/resources/
+          add: fsh-generated/resources/
           message: 'auto-generated FHIR files by GitHub Actions [skip ci]'
