@@ -1,0 +1,25 @@
+{
+  "_comment": "Exact replacements applied to the converted Markdown of a page (key = page name, '*' = all pages). Used for broken or outdated links in the AsciiDoc sources and for metadata that moved to the release notes.",
+  "fhir-vzd-search": {
+    "[Authenticate for search](fhir-vzd-search.html)": "[Authenticate for search](fhir-vzd-authenticate.html#authenticate-for-the-search-endpoint-with-your-homeserver-login)"
+  },
+  "ldap-pflege": {
+    "[DirectoryEntries](file:///C:/cp/vzd-client-generated-v1.4.0/index.html#DirectoryEntries)": "[DirectoryEntries](openapi-directory-administration.html) (Schema in der OpenAPI-Definition I_Directory_Administration)",
+    "| \\*OAuth2-Server URL: [https://auth.vzd.ti-dienste.de:9443/auth/realms/RSDirectoryAdministration/protocol/openid-connect/token ](https://auth.vzd.ti-dienste.de:9443/auth/realms/RSDirectoryAdministration/protocol/openid-connect/token%A0) \\* |\n": "<table>\n<thead>\n<tr>\n<th style=\"text-align: left;\"><strong>OAuth2-Server URL: <a href=\"https://auth.vzd.ti-dienste.de:9443/auth/realms/RSDirectoryAdministration/protocol/openid-connect/token\">https://auth.vzd.ti-dienste.de:9443/auth/realms/RSDirectoryAdministration/protocol/openid-connect/token</a></strong></th>\n</tr>\n</thead>\n</table>\n",
+    "| VZD Service URL: [https://vzdpflege.vzd.ti-dienste.de:9543 ](https://vzdpflege.vzd.ti-dienste.de:9543%A0) |\n": "<table>\n<thead>\n<tr>\n<th style=\"text-align: left;\">VZD Service URL: <a href=\"https://vzdpflege.vzd.ti-dienste.de:9543\">https://vzdpflege.vzd.ti-dienste.de:9543</a></th>\n</tr>\n</thead>\n</table>\n"
+  },
+  "ldap2fhir-sync": {
+    "<a href=\"https://gematik.de/fhir/directory/ValueSet/PractitionerQualificationVS\">": "<a href=\"https://simplifier.net/vzd-fhir-directory/practitionerqualificationvs\">",
+    "<a href=\"https://simplifier.net/resolve?scope=VZD-FHIR-Directory@current&amp;filepath=src/fhir/fsh-generated/resources/CodeSystem-PharmacyHealthcareSpecialtyCS.json\">": "<a href=\"CodeSystem-PharmacyHealthcareSpecialtyCS.html\">"
+  },
+  "*": {
+    "#_authenticate_for_the_search_endpoint": "#authenticate-for-the-search-endpoint-with-your-homeserver-login"
+  },
+  "fhir-vzd-search-best-practices": {
+    "|         |                |\n|---------|----------------|\n| Version | 1.0.0          |\n| Stand   | 23.11.2026     |\n| Status  | veröffentlicht |\n| Autor   | gematik        |\n\n": "",
+    "[`FHIR_VZD_HOWTO_Search.adoc`](fhir-vzd-search.html)": "[FHIR VZD HOWTO Search](fhir-vzd-search.html)",
+    "[`FHIR_VZD_HOWTO_Authenticate.adoc`](fhir-vzd-authenticate.html)": "[FHIR VZD HOWTO Authenticate](fhir-vzd-authenticate.html)",
+    "- gematik: `FHIR_VZD_HOWTO_Search.adoc` – <https://github.com/gematik/api-vzd>": "- gematik: [FHIR VZD HOWTO Search](fhir-vzd-search.html)",
+    "- gematik: `FHIR_VZD_HOWTO_Authenticate.adoc`": "- gematik: [FHIR VZD HOWTO Authenticate](fhir-vzd-authenticate.html)"
+  }
+}

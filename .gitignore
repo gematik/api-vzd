@@ -171,3 +171,6 @@ Temporary Items
 _gencontinuous.*
 _genonce.*
 _updatePublisher.*
+
+# Python
+__pycache__/

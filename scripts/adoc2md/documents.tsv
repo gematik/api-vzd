@@ -1,0 +1,22 @@
+# source (relative to repository root)	page	language
+docs/Fachkonzept_FHIR-Directory.adoc	fachkonzept	de
+docs/gemILF_VZD_FHIR_Directory.adoc	fhir-vzd	en
+docs/FHIR_VZD_HOWTO_Authenticate.adoc	fhir-vzd-authenticate	en
+docs/FHIR_VZD_HOWTO_Search.adoc	fhir-vzd-search	en
+gh-pages:FHIR_VZD_Search_Best_Practices.adoc	fhir-vzd-search-best-practices	de
+docs/FHIR_VZD_HOWTO_Provider.adoc	fhir-vzd-provider	en
+docs/FHIR_VZD_HOWTO_Owner.adoc	fhir-vzd-owner	en
+docs/FHIR_VZD_HOWTO_Data.adoc	fhir-vzd-data	en
+docs/FHIR_VZD_HOWTO_AVS.adoc	fhir-vzd-avs	de
+docs/LDAP2FHIR_Sync.adoc	ldap2fhir-sync	de
+docs/gemILF_Pflege_VZD.adoc	ldap-pflege	de
+docs/LDAP_Attribute.adoc	ldap-attribute	de
+docs/LDAP_Search.adoc	ldap-search	de
+docs/VZD_FHIR_Directory-Spec-Changes.adoc	spec-changes	de
+samples/FHIRseach/Search_HealthcareService_telematikID.adoc	fhir-vzd-search-example-healthcareservice-telematikid	en
+samples/FHIRseach/Search_PractitionerRole_complex.adoc	fhir-vzd-search-example-practitionerrole-complex	en
+samples/FHIRseach/Search_PractitionerRole_name.adoc	fhir-vzd-search-example-practitionerrole-name	en
+samples/FHIRseach/Search_PractitionerRole_name_include.adoc	fhir-vzd-search-example-practitionerrole-name-include	en
+samples/FHIRseach/Search_PractitionerRole_payload-type.adoc	fhir-vzd-search-example-practitionerrole-payload-type	en
+samples/FHIRseach/Search_PractitionerRole_payload-type_text.adoc	fhir-vzd-search-example-practitionerrole-payload-type-text	en
+samples/FHIRseach/Search_Result_count.adoc	fhir-vzd-search-example-result-count	en
