@@ -1,0 +1,27 @@
+== Suppressed Messages ==
+
+# Inline PlantUML diagrams: several diagrams on one page use the same element ids
+%html source has duplicate element ids%
+
+# Fragments of the base template that this IG does not use
+The HTML fragment 'ip-statements.xhtml' is not included anywhere in the produced implementation guide
+An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
+The HTML fragment 'globals-table.xhtml' is not included anywhere in the produced implementation guide
+
+# OIDs are not assigned to the artifacts of this IG
+%OID assigned%
+
+# Descriptions and display texts of the existing artifacts contain HTML-like text (e.g. <br>)
+%eingebettete HTML-Tags%
+
+# Slicing of the existing profiles uses discriminator type 'pattern' (FHIR R4)
+%The discriminator type 'pattern' is deprecated in R5+%
+
+# Identifier systems of the TI and the KBV are not resolvable URLs
+%URL-Wert 'https://gematik.de/fhir/sid/telematik-id' löst nicht auf%
+%URL-Wert 'https://gematik.de/fhir/sid/fachdienst-id' löst nicht auf%
+%URL-Wert 'https://fhir.kbv.de/NamingSystem/KBV_NS_Base_ANR' löst nicht auf%
+%URL-Wert 'https://smilecdr.com/fhir/ns/StructureDefinition/searchparameter-uplift-refchain' löst nicht auf%
+
+# Page sources in Markdown that start with an HTML element (copied to the output by the IG Publisher)
+%This file starts with '<', and its extension doesn't give it a type%

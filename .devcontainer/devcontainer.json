@@ -1,36 +1,25 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
 {
-	"name": "Ubuntu for FHIR Development",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"name": "FHIR Development",
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
+	"initializeCommand": "curl https://raw.githubusercontent.com/gematik/fhir-scripts/refs/heads/main/docker/devcontainer/Dockerfile -o ./.devcontainer/Dockerfile",
+	"postCreateCommand": "fhirscripts install --config-file",
+	"postStartCommand": "fhirscripts update",
 	"customizations": {
 		"vscode": {
 			"extensions": [
 				"gematikde.codfsh",
 				"MITRE-Health.vscode-language-fsh",
-				"ms-azuretools.vscode-docker",
-				"asciidoctor.asciidoctor-vscode"
+				"ms-azuretools.vscode-docker"
 			],
 			"settings": {
 				"codfsh.HapiValidator.Executable": "/home/vscode/.fhir/validators/validator_cli.jar",
-				"codfsh.HapiValidator.Settings.SettingsFile": "/home/vscode/.fhir/settings/codfsh-config.yaml"
+				"codfsh.HapiValidator.Settings.SettingsFile": "/home/vscode/.fhir/settings/codfsh-config.yaml",
+				"terminal.integrated.defaultProfile.linux": "zsh"
 			}
 		}
 	}
-
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "uname -a",
-
-
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
 }

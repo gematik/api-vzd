@@ -1,8 +1,189 @@
+id: de.gematik.fhir.directory
 canonical: https://gematik.de/fhir/directory
+
+name: GematikFHIRDirectory
+title: "Implementation Guide Verzeichnisdienst der TI (VZD)"
+description: "Implementation Guide des Verzeichnisdienstes (VZD) der Telematikinfrastruktur: FHIR-Directory (Profile, Authentifizierung, Suche und Pflege der Daten) und LDAP-Verzeichnisdienst (Pflege der Daten durch Kartenherausgeber und Anbieter)."
+jurisdiction: "urn:iso:std:iso:3166#DE"
+license: Apache-2.0
+language: de
+
+experimental: false
+status: active # draft | active | retired | unknown
 version: 1.3.0
+
+copyrightYear: 2022+
+copyright: gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.
+# Flip releaseLabel to 'release' for publication. Flip to 'ci-build' for CI
+releaseLabel: ci-build # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
+
 fhirVersion: 4.0.1
+
+publisher:
+  name: gematik GmbH
+  url: https://www.gematik.de
+
 dependencies:
   de.gematik.terminology: 1.0.9
   de.gematik.ti: 1.3.1
   de.basisprofil.r4: 1.5.4
-FSHOnly: true
+
+pages:
+  index.md:
+    title: Home
+  fhir-vzd.md:
+    title: "FHIR VZD implementation guide"
+    fachkonzept.md:
+      title: "Fachkonzept FHIR-Directory"
+    fhir-vzd-authenticate.md:
+      title: "FHIR VZD HOWTO Authenticate"
+    fhir-vzd-search.md:
+      title: "FHIR VZD HOWTO Search"
+      fhir-vzd-search-example-practitionerrole-name.md:
+        title: "Suchbeispiel: PractitionerRole nach practitioner.name"
+      fhir-vzd-search-example-practitionerrole-name-include.md:
+        title: "Suchbeispiel: PractitionerRole nach practitioner.name mit _include"
+      fhir-vzd-search-example-practitionerrole-payload-type.md:
+        title: "Suchbeispiel: PractitionerRole nach endpoint.payload-type"
+      fhir-vzd-search-example-practitionerrole-payload-type-text.md:
+        title: "Suchbeispiel: PractitionerRole nach endpoint.payload-type:text"
+      fhir-vzd-search-example-practitionerrole-complex.md:
+        title: "Suchbeispiel: komplexe PractitionerRole-Suche"
+      fhir-vzd-search-example-healthcareservice-telematikid.md:
+        title: "Suchbeispiel: HealthcareService nach TelematikID"
+      fhir-vzd-search-example-result-count.md:
+        title: "Suchbeispiel: Anzahl der Treffer (_summary=count)"
+    fhir-vzd-search-best-practices.md:
+      title: "FHIR VZD Best Practices für die Suche"
+    fhir-vzd-provider.md:
+      title: "FHIR VZD HOWTO Provider"
+    fhir-vzd-owner.md:
+      title: "FHIR VZD HOWTO Owner"
+    fhir-vzd-data.md:
+      title: "FHIR VZD implementation guide - Data Model"
+    fhir-vzd-avs.md:
+      title: "FHIR-VZD HOWTO AVS"
+    ldap2fhir-sync.md:
+      title: "Synchronisierung LDAP-VZD → FHIR-VZD"
+  ldap-pflege.md:
+    title: "Implementierungsleitfaden zur Pflege der Daten des Verzeichnisdienstes"
+    ldap-attribute.md:
+      title: "LDAP-Attribute im gematik Verzeichnisdienst"
+    ldap-search.md:
+      title: "Suche im Verzeichnisdienst (LDAP)"
+  openapi.md:
+    title: "Schnittstellen (OpenAPI)"
+    openapi-directory-administration.md:
+      title: "OpenAPI: I_Directory_Administration"
+    openapi-directory-application-maintenance.md:
+      title: "OpenAPI: I_Directory_Application_Maintenance"
+    openapi-fhir-vzd-certificates.md:
+      title: "OpenAPI: I_FHIR_VZD_Certificates"
+    openapi-fhir-vzd-fachliches-log.md:
+      title: "OpenAPI: I_FHIR_VZD_Fachliches_Log"
+    openapi-fhir-vzd-token-fd.md:
+      title: "OpenAPI: I_FHIR_VZD_token_FD"
+    openapi-vzd-holder-authenticate-service.md:
+      title: "OpenAPI: I_VZD_Holder_Authenticate_Service"
+    openapi-vzd-owner.md:
+      title: "OpenAPI: I_VZD_Owner"
+    openapi-vzd-person-institution-linking.md:
+      title: "OpenAPI: I_VZD_Person_Institution_linking"
+    openapi-vzd-service-authenticate-service.md:
+      title: "OpenAPI: I_VZD_Service_Authenticate_Service"
+    openapi-vzd-ti-provider-authenticate-service.md:
+      title: "OpenAPI: I_VZD_TI_Provider_Authenticate_Service"
+    openapi-vzd-tim-authenticate.md:
+      title: "OpenAPI: I_VZD_TIM_Authenticate"
+    openapi-vzd-tim-provider-services.md:
+      title: "OpenAPI: I_VZD_TIM_Provider_Services"
+  spec-changes.md:
+    title: "Änderungen an VZD-Spezifikationen"
+  release-notes.md:
+    title: "Release Notes"
+  referenced.md:
+    title: "Referenzen"
+  downloads.md:
+    title: "Downloads"
+  dependencies.md:
+    title: "Abhängigkeiten"
+  license.md:
+    title: "Apache License"
+
+menu:
+  Home: index.html
+  FHIR-VZD:
+    Übersicht: fhir-vzd.html
+    Fachkonzept: fachkonzept.html
+    Authentifizierung: fhir-vzd-authenticate.html
+    Suche: fhir-vzd-search.html
+    Best Practices Suche: fhir-vzd-search-best-practices.html
+    TI-Messenger-Provider: fhir-vzd-provider.html
+    Owner: fhir-vzd-owner.html
+    Datenmodell: fhir-vzd-data.html
+    Pflege durch AVS: fhir-vzd-avs.html
+    "Synchronisierung LDAP → FHIR": ldap2fhir-sync.html
+  LDAP-VZD:
+    Pflege der Daten: ldap-pflege.html
+    LDAP-Attribute: ldap-attribute.html
+    Suche: ldap-search.html
+  Schnittstellen:
+    Übersicht: openapi.html
+    I_Directory_Administration: openapi-directory-administration.html
+    I_Directory_Application_Maintenance: openapi-directory-application-maintenance.html
+    I_FHIR_VZD_Certificates: openapi-fhir-vzd-certificates.html
+    I_FHIR_VZD_Fachliches_Log: openapi-fhir-vzd-fachliches-log.html
+    I_FHIR_VZD_token_FD: openapi-fhir-vzd-token-fd.html
+    I_VZD_Holder_Authenticate_Service: openapi-vzd-holder-authenticate-service.html
+    I_VZD_Owner: openapi-vzd-owner.html
+    I_VZD_Person_Institution_linking: openapi-vzd-person-institution-linking.html
+    I_VZD_Service_Authenticate_Service: openapi-vzd-service-authenticate-service.html
+    I_VZD_TI_Provider_Authenticate_Service: openapi-vzd-ti-provider-authenticate-service.html
+    I_VZD_TIM_Authenticate: openapi-vzd-tim-authenticate.html
+    I_VZD_TIM_Provider_Services: openapi-vzd-tim-provider-services.html
+  FHIR-Artefakte: artifacts.html
+  Über:
+    Release Notes: release-notes.html
+    Änderungen an Spezifikationen: spec-changes.html
+    Referenzen: referenced.html
+    Downloads: downloads.html
+    Abhängigkeiten: dependencies.html
+    Lizenz: license.html
+
+# https://build.fhir.org/ig/FHIR/fhir-tools-ig/CodeSystem-ig-parameters.html
+parameters:
+  shownav: true
+  apply-version: false
+  default-version: true
+  apply-publisher: false
+  default-publisher: true
+  apply-contact: false
+  default-contact: true
+  no-usage-check: true
+  show-inherited-invariants: true
+  excludettl: true
+  i18n-default-lang: de
+  version-comparison: n/a
+  path-pages:
+    - input/pagecontent
+    - input/content
+    # OpenAPI definitions stay in src/openapi (single source) and are copied into the IG
+    - src/openapi
+  # Search parameters that uplift reference chains carry this vendor extension
+  extension-domain:
+    - https://smilecdr.com/fhir/ns/StructureDefinition
+  # Resources whose canonical URL intentionally differs from the IG canonical:
+  # code systems of external authorities (OID URLs) and HL7 search parameters
+  # that are redefined with uplifted reference chains
+  special-url:
+    - urn:oid:1.3.6.1.4.1.19376.3.276.1.5.2
+    - urn:oid:1.3.6.1.4.1.19376.3.276.1.5.3
+    - urn:oid:1.3.6.1.4.1.19376.3.276.1.5.4
+    - urn:oid:1.3.6.1.4.1.19376.3.276.1.5.5
+    - urn:oid:1.2.276.0.76.5.494
+    - http://hl7.org/fhir/SearchParameter/HealthcareService-organization
+    - http://hl7.org/fhir/SearchParameter/HealthcareService-location
+    - http://hl7.org/fhir/SearchParameter/HealthcareService-endpoint
+    - http://hl7.org/fhir/SearchParameter/PractitionerRole-practitioner
+    - http://hl7.org/fhir/SearchParameter/PractitionerRole-location
+    - http://hl7.org/fhir/SearchParameter/PractitionerRole-endpoint

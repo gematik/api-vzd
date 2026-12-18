@@ -1,0 +1,1178 @@
+{
+  "resourceType": "ImplementationGuide",
+  "id": "de.gematik.fhir.directory",
+  "language": "de",
+  "url": "https://gematik.de/fhir/directory/ImplementationGuide/de.gematik.fhir.directory",
+  "version": "1.3.0",
+  "name": "GematikFHIRDirectory",
+  "title": "Implementation Guide Verzeichnisdienst der TI (VZD)",
+  "status": "active",
+  "experimental": false,
+  "publisher": "gematik GmbH",
+  "contact": [
+    {
+      "name": "gematik GmbH",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.gematik.de"
+        }
+      ]
+    }
+  ],
+  "description": "Implementation Guide des Verzeichnisdienstes (VZD) der Telematikinfrastruktur: FHIR-Directory (Profile, Authentifizierung, Suche und Pflege der Daten) und LDAP-Verzeichnisdienst (Pflege der Daten durch Kartenherausgeber und Anbieter).",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "code": "DE",
+          "system": "urn:iso:std:iso:3166"
+        }
+      ]
+    }
+  ],
+  "copyright": "gematik GmbH / Dieser Implementation Guide ist lizenziert unter [Apache License](./license.html), Version 2.0.",
+  "packageId": "de.gematik.fhir.directory",
+  "license": "Apache-2.0",
+  "fhirVersion": [
+    "4.0.1"
+  ],
+  "dependsOn": [
+    {
+      "packageId": "de.gematik.terminology",
+      "version": "1.0.9",
+      "uri": "https://gematik.de/fhir/terminology/ImplementationGuide/de.gematik.terminology",
+      "id": "de_gematik_terminology"
+    },
+    {
+      "packageId": "de.gematik.ti",
+      "version": "1.3.1",
+      "uri": "https://gematik.de/fhir/ti/ImplementationGuide/de.gematik.ti",
+      "id": "de_gematik_ti"
+    },
+    {
+      "packageId": "de.basisprofil.r4",
+      "version": "1.5.4",
+      "uri": "http://fhir.org/packages/de.basisprofil.r4/ImplementationGuide/de.basisprofil.r4",
+      "id": "de_basisprofil_r4"
+    }
+  ],
+  "definition": {
+    "resource": [
+      {
+        "reference": {
+          "reference": "ValueSet/AddressStateVS"
+        },
+        "name": "AddressStateVS",
+        "description": "ValueSet for `Address.state`",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/aerztliche-fachrichtungen-oid-url"
+        },
+        "name": "AerztlicheFachrichtungen",
+        "description": "AerztlicheFachrichtungen",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/CertificatePublicKeyAlgorithmCS"
+        },
+        "name": "CertificatePublicKeyAlgorithmCS",
+        "description": "CodeSystem für das Public-Key-Verfahren eines X.509-Zertifikats",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/CertificatePublicKeyAlgorithmVS"
+        },
+        "name": "CertificatePublicKeyAlgorithmVS",
+        "description": "ValueSet der Public-Key-Verfahren von X.509-Zertifikaten",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/EndpointDirectoryConnectionType"
+        },
+        "name": "Codes for Endpoint.connectionType",
+        "description": "CodeSystem TI specific connection types assigned to the Endpoints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/EndpointDirectoryPayloadType"
+        },
+        "name": "Codes for Endpoint.payloadType",
+        "description": "CodeSystem TI specific payload types assigned to the Endpoints\n\nCodes are maintained by gematik.\nThe codes are used to declare which processes are supported by an entity with the corresponding entry in the gematik Directory.\nNew codes can be requested at gematik. There must exist a specification for each code so that developers can find out how to implement the process.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/HolderCS"
+        },
+        "name": "Codes for identity authorities (Holder)",
+        "description": "Code System for identity authories in the TI, which verify and control the identities of practitioners and organisations",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/Region"
+        },
+        "name": "Codes for regions in german healthcare system.",
+        "description": "Additionally to german Bundeslander there are 2 sub-provinces \n`Nordrhein` and `Westfalen-Lippe`.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/CodingWithCodeAndSystem"
+        },
+        "name": "Coding with code and system",
+        "description": "Coding profile making code and system mandatory",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ConnectionTypeKimVersionEx"
+        },
+        "name": "ConnectionType KimVersion Extension",
+        "description": "Extension for the KIM version of an Endpoint connection type",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/EndpointCertificateEx"
+        },
+        "name": "Endpoint Certificate Extension",
+        "description": "X.509-Zertifikat eines Endpunkts, z. B. das Verschlüsselungszertifikat einer KIM-Mailadresse.\nDie Extension ist wiederholbar, um Zertifikatswechsel (Rollover) abzubilden.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/EndpointFADIdEx"
+        },
+        "name": "Endpoint Fachdienst-ID Extension",
+        "description": "Extension for the FAD of an KIM Endpoint",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/EndpointDirectory"
+        },
+        "name": "Endpoint in gematik Directory",
+        "description": "Endpoints for applications in the gematik Directory",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/EndpointAddressSP"
+        },
+        "name": "EndpointAddressSP",
+        "description": "Search by the address field of the Endpoint resource.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/EndpointConnectionTypeVS"
+        },
+        "name": "EndpointConnectionTypeVS",
+        "description": "ValueSet for `Endpoint.connectionType`",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/EndpointDirectoryKIMappTags"
+        },
+        "name": "EndpointDirectory KIM appTags",
+        "description": "CodeSystem for KIM appTags to be used in Endpoint.payloadType",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/endpoint-directory-Strict"
+        },
+        "name": "EndpointDirectory-Strict",
+        "description": "Endpoint in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/EndpointPayloadTypeVS"
+        },
+        "name": "EndpointPayloadTypeVS",
+        "description": "ValueSet for `Endpoint.payloadType`",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/EndpointVisibility"
+        },
+        "name": "EndpointVisibility",
+        "description": "Visibility of an Endpoint in the FHIR-VZD. This Extensions includes codes of use-cases im which this Endpoint SHALL not be visible.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/EndpointVisibilityCS"
+        },
+        "name": "EndpointVisibilityCS",
+        "description": "EndpointVisibilityCS",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/EndpointVisibilitySP"
+        },
+        "name": "EndpointVisibilitySP",
+        "description": "Search on Endpoint.extension(https://gematik.de/fhir/directory/StructureDefinition/EndpointVisibility)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/EndpointVisibilityVS"
+        },
+        "name": "EndpointVisibilityVS",
+        "description": "EndpointVisibilityVS",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Bundle/FilteredSearchSetBundle"
+        },
+        "name": "FilteredSearchSetBundle",
+        "exampleBoolean": true
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/healthcare-service-category-codes"
+        },
+        "name": "HealthcareService Category Codes",
+        "description": "Codes for the VZD HealthcareService category element.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/HealthcareServiceDirectory"
+        },
+        "name": "HealthcareService in gematik Directory",
+        "description": "Defines the data structure for medical, regulatory and technical\norganisations specific for german Healthcare and Telematics Infrastructure.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/HealthcareServiceSpecialtyCS"
+        },
+        "name": "HealthcareService Specialty",
+        "description": "Specialty codes of HealthcareServices",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/HealthcareService-endpoint"
+        },
+        "name": "HealthcareService-endpoint",
+        "description": "Technical endpoints providing access to electronic services operated for the healthcare service",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/HealthcareService-location"
+        },
+        "name": "HealthcareService-location",
+        "description": "The location of the Healthcare Service",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/HealthcareService-organization"
+        },
+        "name": "HealthcareService-organization",
+        "description": "The organization that provides this Healthcare Service",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/HealthcareServiceCoverageAreaPostalCodeSP"
+        },
+        "name": "HealthcareServiceCoverageAreaPostalCodeSP",
+        "description": "Search on HealthcareService.coverageArea.extension(https://gematik.de/fhir/directory/StructureDefinition/ServiceCoveragePostalCode)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/HealthcareServiceDirectoryStrict"
+        },
+        "name": "HealthcareServiceDirectoryStrict",
+        "description": "HealthcareService in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "HealthcareService/HealthcareServiceExample"
+        },
+        "name": "HealthcareServiceExample",
+        "description": "Example of an HealthcareService as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/HealthcareServiceDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/healthcareservice-technical-characteristic-vs"
+        },
+        "name": "HealthCareServiceTechnicalCharacteristicVS",
+        "description": "HealthCareServiceTechnicalCharacteristicVS",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/HealthcareServiceTypeVS"
+        },
+        "name": "HealthcareServiceTypeVS",
+        "description": "ValueSet for `HealthcareService.type`",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/holder-id-ex"
+        },
+        "name": "Holder ID Extension",
+        "description": "Extension for the holder ID of a HealthCard",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/HolderIdSP"
+        },
+        "name": "HolderIdSP",
+        "description": "Search on .extension(https://gematik.de/fhir/directory/StructureDefinition/HolderId)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/KIMEndpointExample"
+        },
+        "name": "KIMEndpointExample",
+        "description": "Beispiel eines KIM-Endpunkts (KIM 2.0) mit allen relevanten Extensions",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/KimVersionCS"
+        },
+        "name": "KimVersionCS",
+        "description": "CodeSystem representing KIM Versions",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/KimVersionVS"
+        },
+        "name": "KimVersionVS",
+        "description": "ValueSet of KIM versions",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/LocationDirectory"
+        },
+        "name": "Location in gematik Directory",
+        "description": "Defines the data structure for medical, regulatory and technical\norganisations specific for german Healthcare and Telematics Infrastructure.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/LocationDirectoryStrict"
+        },
+        "name": "LocationDirectoryStrict",
+        "description": "Location in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Location/LocationExample"
+        },
+        "name": "LocationExample",
+        "description": "Example of a Location as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/LocationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/MessengerEndpointWithVisibility"
+        },
+        "name": "MessengerEndpointWithVisibility",
+        "description": "Example of TI-Messenger Endpoint with visibility",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/ncpeh-healthcare-service-speciality-cs"
+        },
+        "name": "NCPeH HealthcareService Speciality ValueSet",
+        "description": "Supported documents by a National Contact Point",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "HealthcareService/NCPeHHealthcareServiceExample"
+        },
+        "name": "NCPeHHealthcareServiceExample",
+        "description": "Example of a NCPeH HealthcareService as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/HealthcareServiceDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Organization/NCPeHOrganizationExample"
+        },
+        "name": "NCPeHOrganizationExample",
+        "description": "Example of an NCPeH Organization as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/OrganizationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/nicht-aerztliche-fachrichtungen-oid-url"
+        },
+        "name": "NichtAerztlicheFachrichtungen_OID_URL",
+        "description": "NichtAerztlicheFachrichtungen_OID_URL",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/nicht-patientenbezogene-gesundheitsversorgung-oid-url"
+        },
+        "name": "NichtPatientenbezogeneGesundheitsversorgung",
+        "description": "Einrichtungsarten der nicht-patientenbezogenen Gesundheitsversorgung (IHE-D healthcareFacilityTypeCode)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/OpeningTimeQualifierCS"
+        },
+        "name": "OpeningTimeQualifierCS",
+        "description": "Qualifier code for HealthCareService opening times",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/OpeningTimeQualifierVS"
+        },
+        "name": "OpeningTimeQualifierVS",
+        "description": "ValueSet of Qualifier codes for HealthCareService opening times",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/OrganizationDirectory"
+        },
+        "name": "Organization in gematik Directory",
+        "description": "Defines the data structure for medical, regulatory and technical \norganisations specific for german Healthcare and Telematics Infrastructure.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/OrganizationAliasSP"
+        },
+        "name": "OrganizationAliasSP",
+        "description": "Search on Organization.alias",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/OrganizationDirectoryStrict"
+        },
+        "name": "OrganizationDirectoryStrict",
+        "description": "Organization in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Organization/OrganizationExample"
+        },
+        "name": "OrganizationExample",
+        "description": "Example of an Organization as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/OrganizationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Organization/OrganizationExample001"
+        },
+        "name": "OrganizationExample001",
+        "description": "Example of an Organization as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/OrganizationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/OrganizationExample001-Endpoint-TIM"
+        },
+        "name": "OrganizationExample001-Endpoint-TIM",
+        "description": "Example TI-Messenger Endpoint",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/OrganizationNCPeHCountrySP"
+        },
+        "name": "OrganizationNCPeHCountrySP",
+        "description": "Search on Organization.extension(https://gematik.de/fhir/ti/StructureDefinition/ncpeh-country-extension)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/OrganizationTypeDisplaySP"
+        },
+        "name": "OrganizationTypeDisplaySP",
+        "description": "Search organizations by the display value of their type.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/OrganizationVisibility"
+        },
+        "name": "OrganizationVisibility",
+        "description": "Visibility of an Organization in the FHIR-VZD. This Extensions includes codes of use-cases im which this Organization SHALL not be visible.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/OrganizationVisibilityCS"
+        },
+        "name": "OrganizationVisibilityCS",
+        "description": "OrganizationVisibilityCS",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/OrganizationVisibilitySP"
+        },
+        "name": "OrganizationVisibilitySP",
+        "description": "Search on https://gematik.de/fhir/directory/StructureDefinition/OrganizationVisibility extension on organization",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/OrganizationVisibilityVS"
+        },
+        "name": "OrganizationVisibilityVS",
+        "description": "OrganizationVisibilityVS",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/Origin"
+        },
+        "name": "Origin",
+        "description": "CodeSystem which identifies the origin of a resource in the FHIR Directory",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/OriginVS"
+        },
+        "name": "OriginVS",
+        "description": "ValueSet for `meta.tag[Origin]`",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/OwnerTelematikIdEx"
+        },
+        "name": "OwnerTelematikIdEx",
+        "description": "Extension for the Telematik ID of the owner of a Resource",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/OwnerTelematikIdSP"
+        },
+        "name": "OwnerTelematikIdSP",
+        "description": "SearchParameter for the Telematik ID of the owner of a resource using the OwnerTelematikIdEx extension",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/patientenbezogene-gesundheitsversorgung-oid-url"
+        },
+        "name": "PatientenbezogeneGesundheitsversorgung",
+        "description": "Einrichtungsarten der patientenbezogenen Gesundheitsversorgung (IHE-D healthcareFacilityTypeCode)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/PharmacyHealthcareSpecialtyCS"
+        },
+        "name": "Pharmacy HealthcareService Specialty",
+        "description": "Specialty codes of pharmacy HealthcareServices",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/PharmacyTypeCS"
+        },
+        "name": "Pharmacy type",
+        "description": "Pharmacy type codes of accessability for patients",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/PharmacyTypeLDAPCS"
+        },
+        "name": "Pharmacy type LDAP",
+        "description": "Pharmacy type codes used in the LDAP-VZD",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/PharmacyEndpointErpReservationExample"
+        },
+        "name": "PharmacyEndpointErpReservationExample",
+        "description": "Example of a Pharamacy eRP Endpoint",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/PharmacyEndpointOnlineAppointmentBookingExample"
+        },
+        "name": "PharmacyEndpointOnlineAppointmentBookingExample",
+        "description": "Example of a Pharamacy online appointment booking Endpoint",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "Endpoint/PharmacyEndpointTIMExample"
+        },
+        "name": "PharmacyEndpointTIMExample",
+        "description": "Example of a Pharamacy TIM Endpoint",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/endpoint-directory-Strict"
+      },
+      {
+        "reference": {
+          "reference": "HealthcareService/PharmacyHealthCareServiceExample"
+        },
+        "name": "PharmacyHealthCareServiceExample",
+        "description": "PharmacyHealthCareServiceExample",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/HealthcareServiceDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Location/PharmacyLocationExample"
+        },
+        "name": "PharmacyLocationExample",
+        "description": "Example of a Pharmacy Location as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/LocationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Organization/PharmacyOrganizationExample"
+        },
+        "name": "PharmacyOrganizationExample",
+        "description": "PharmacyOrganizationExample",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/OrganizationDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/PhysicalFeaturesAdditionalNoteEX"
+        },
+        "name": "Physical Features Additional Note",
+        "description": "Additional FreeText for HealthCare characteristics",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/physicalFeatures"
+        },
+        "name": "PhysicalFeaturesHealthCareServiceCS",
+        "description": "CodeSystem of defined physical features",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/PhysicalFeaturesHealthCareServiceVS"
+        },
+        "name": "PhysicalFeaturesHealthCareServiceVS",
+        "description": "ValueSet of defined physical features",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/PractitionerDirectory"
+        },
+        "name": "Practitioner in gematik Directory",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/PractitionerDirectoryStrict"
+        },
+        "name": "PractitionerDirectoryStrict",
+        "description": "Practitioner in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Practitioner/TIPractitionerExample001"
+        },
+        "name": "PractitionerExample001",
+        "description": "Example of a Practitioner as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/PractitionerDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "Practitioner/TIPractitionerExampleDentist"
+        },
+        "name": "PractitionerExampleDentist",
+        "description": "Example of a Practitioner (Dentist) as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/PractitionerDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/PractitionerQualificationSP"
+        },
+        "name": "PractitionerQualificationSP",
+        "description": "Search on Practitioner.qualification.code & Practitioner.qualification.code.coding.display",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/PractitionerRoleDirectory"
+        },
+        "name": "PractitionerRole in gematik Directory",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/PractitionerRole-endpoint"
+        },
+        "name": "PractitionerRole-endpoint",
+        "description": "Technical endpoints providing access to services operated for the practitioner with this role",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/PractitionerRole-location"
+        },
+        "name": "PractitionerRole-location",
+        "description": "One of the locations at which this practitioner provides care",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "SearchParameter/PractitionerRole-practitioner"
+        },
+        "name": "PractitionerRole-practitioner",
+        "description": "Practitioner that is able to provide the defined services for the organization",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/PractitionerRoleDirectoryStrict"
+        },
+        "name": "PractitionerRoleDirectoryStrict",
+        "description": "PractitionerRole in gematik Directory with strict constraints",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "PractitionerRole/PractitionerRoleExample"
+        },
+        "name": "PractitionerRoleExample",
+        "description": "Example of an PractitionerRole as to be found in gematik FHIR Directory",
+        "exampleCanonical": "https://gematik.de/fhir/directory/StructureDefinition/PractitionerRoleDirectoryStrict"
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/ResourceTag"
+        },
+        "name": "Resource Tag",
+        "description": "All allowed tags for meta.tag usage in the Directory Service, excluding Origin Tags.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/results-filtered-ex"
+        },
+        "name": "Results Filtered Extension",
+        "description": "Extension reporting the number of results filtered out by the server",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ServiceCoverageArea"
+        },
+        "name": "ServiceCoverageArea",
+        "description": "ServiceCoverage area as a radius in meters",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/ServiceCoveragePostalCode"
+        },
+        "name": "ServiceCoveragePostalCode",
+        "description": "Service coverage area expressed as a postal code (PLZ)",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/SpecialOpeningTimesEX"
+        },
+        "name": "SpecialOpeningTimesEX",
+        "description": "SpecialOpeningTimesEX",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/HealthcareSpecialtyTypeVS"
+        },
+        "name": "ValueSet of HealthcareService specialities",
+        "description": "HealthcareService specialities",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/VZDHealthCareServiceCharacteristicsCS"
+        },
+        "name": "VZDHealthCareServiceCharacteristicsCS",
+        "description": "CodeSystem of VZD specific HealthcareService characteristics",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/zahnaerztliche-fachrichtungen-oid-url"
+        },
+        "name": "ZahnaerztlicheFachrichtungen",
+        "description": "ZahnaerztlicheFachrichtungen",
+        "exampleBoolean": false
+      }
+    ],
+    "page": {
+      "nameUrl": "toc.html",
+      "title": "Table of Contents",
+      "generation": "html",
+      "page": [
+        {
+          "nameUrl": "index.html",
+          "title": "Home",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "fhir-vzd.html",
+          "title": "FHIR VZD implementation guide",
+          "generation": "markdown",
+          "page": [
+            {
+              "nameUrl": "fachkonzept.html",
+              "title": "Fachkonzept FHIR-Directory",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-authenticate.html",
+              "title": "FHIR VZD HOWTO Authenticate",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-search.html",
+              "title": "FHIR VZD HOWTO Search",
+              "generation": "markdown",
+              "page": [
+                {
+                  "nameUrl": "fhir-vzd-search-example-practitionerrole-name.html",
+                  "title": "Suchbeispiel: PractitionerRole nach practitioner.name",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-practitionerrole-name-include.html",
+                  "title": "Suchbeispiel: PractitionerRole nach practitioner.name mit _include",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-practitionerrole-payload-type.html",
+                  "title": "Suchbeispiel: PractitionerRole nach endpoint.payload-type",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-practitionerrole-payload-type-text.html",
+                  "title": "Suchbeispiel: PractitionerRole nach endpoint.payload-type:text",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-practitionerrole-complex.html",
+                  "title": "Suchbeispiel: komplexe PractitionerRole-Suche",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-healthcareservice-telematikid.html",
+                  "title": "Suchbeispiel: HealthcareService nach TelematikID",
+                  "generation": "markdown"
+                },
+                {
+                  "nameUrl": "fhir-vzd-search-example-result-count.html",
+                  "title": "Suchbeispiel: Anzahl der Treffer (_summary=count)",
+                  "generation": "markdown"
+                }
+              ]
+            },
+            {
+              "nameUrl": "fhir-vzd-search-best-practices.html",
+              "title": "FHIR VZD Best Practices für die Suche",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-provider.html",
+              "title": "FHIR VZD HOWTO Provider",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-owner.html",
+              "title": "FHIR VZD HOWTO Owner",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-data.html",
+              "title": "FHIR VZD implementation guide - Data Model",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "fhir-vzd-avs.html",
+              "title": "FHIR-VZD HOWTO AVS",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "ldap2fhir-sync.html",
+              "title": "Synchronisierung LDAP-VZD → FHIR-VZD",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
+          "nameUrl": "ldap-pflege.html",
+          "title": "Implementierungsleitfaden zur Pflege der Daten des Verzeichnisdienstes",
+          "generation": "markdown",
+          "page": [
+            {
+              "nameUrl": "ldap-attribute.html",
+              "title": "LDAP-Attribute im gematik Verzeichnisdienst",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "ldap-search.html",
+              "title": "Suche im Verzeichnisdienst (LDAP)",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
+          "nameUrl": "openapi.html",
+          "title": "Schnittstellen (OpenAPI)",
+          "generation": "markdown",
+          "page": [
+            {
+              "nameUrl": "openapi-directory-administration.html",
+              "title": "OpenAPI: I_Directory_Administration",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-directory-application-maintenance.html",
+              "title": "OpenAPI: I_Directory_Application_Maintenance",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-fhir-vzd-certificates.html",
+              "title": "OpenAPI: I_FHIR_VZD_Certificates",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-fhir-vzd-fachliches-log.html",
+              "title": "OpenAPI: I_FHIR_VZD_Fachliches_Log",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-fhir-vzd-token-fd.html",
+              "title": "OpenAPI: I_FHIR_VZD_token_FD",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-holder-authenticate-service.html",
+              "title": "OpenAPI: I_VZD_Holder_Authenticate_Service",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-owner.html",
+              "title": "OpenAPI: I_VZD_Owner",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-person-institution-linking.html",
+              "title": "OpenAPI: I_VZD_Person_Institution_linking",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-service-authenticate-service.html",
+              "title": "OpenAPI: I_VZD_Service_Authenticate_Service",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-ti-provider-authenticate-service.html",
+              "title": "OpenAPI: I_VZD_TI_Provider_Authenticate_Service",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-tim-authenticate.html",
+              "title": "OpenAPI: I_VZD_TIM_Authenticate",
+              "generation": "markdown"
+            },
+            {
+              "nameUrl": "openapi-vzd-tim-provider-services.html",
+              "title": "OpenAPI: I_VZD_TIM_Provider_Services",
+              "generation": "markdown"
+            }
+          ]
+        },
+        {
+          "nameUrl": "spec-changes.html",
+          "title": "Änderungen an VZD-Spezifikationen",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "release-notes.html",
+          "title": "Release Notes",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "referenced.html",
+          "title": "Referenzen",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "downloads.html",
+          "title": "Downloads",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "dependencies.html",
+          "title": "Abhängigkeiten",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "license.html",
+          "title": "Apache License",
+          "generation": "markdown"
+        }
+      ]
+    },
+    "parameter": [
+      {
+        "code": "copyrightyear",
+        "value": "2022+"
+      },
+      {
+        "code": "releaselabel",
+        "value": "ci-build"
+      },
+      {
+        "code": "shownav",
+        "value": "true"
+      },
+      {
+        "code": "apply-version",
+        "value": "false"
+      },
+      {
+        "code": "default-version",
+        "value": "true"
+      },
+      {
+        "code": "apply-publisher",
+        "value": "false"
+      },
+      {
+        "code": "default-publisher",
+        "value": "true"
+      },
+      {
+        "code": "apply-contact",
+        "value": "false"
+      },
+      {
+        "code": "default-contact",
+        "value": "true"
+      },
+      {
+        "code": "no-usage-check",
+        "value": "true"
+      },
+      {
+        "code": "show-inherited-invariants",
+        "value": "true"
+      },
+      {
+        "code": "excludettl",
+        "value": "true"
+      },
+      {
+        "code": "i18n-default-lang",
+        "value": "de"
+      },
+      {
+        "code": "version-comparison",
+        "value": "n/a"
+      },
+      {
+        "code": "path-pages",
+        "value": "input/pagecontent"
+      },
+      {
+        "code": "path-pages",
+        "value": "input/content"
+      },
+      {
+        "code": "path-pages",
+        "value": "src/openapi"
+      },
+      {
+        "code": "extension-domain",
+        "value": "https://smilecdr.com/fhir/ns/StructureDefinition"
+      },
+      {
+        "code": "special-url",
+        "value": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.2"
+      },
+      {
+        "code": "special-url",
+        "value": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.3"
+      },
+      {
+        "code": "special-url",
+        "value": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.4"
+      },
+      {
+        "code": "special-url",
+        "value": "urn:oid:1.3.6.1.4.1.19376.3.276.1.5.5"
+      },
+      {
+        "code": "special-url",
+        "value": "urn:oid:1.2.276.0.76.5.494"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/HealthcareService-organization"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/HealthcareService-location"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/HealthcareService-endpoint"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/PractitionerRole-practitioner"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/PractitionerRole-location"
+      },
+      {
+        "code": "special-url",
+        "value": "http://hl7.org/fhir/SearchParameter/PractitionerRole-endpoint"
+      }
+    ]
+  }
+}

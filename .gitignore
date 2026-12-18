@@ -167,3 +167,7 @@ Temporary Items
 
 **/fsh-index.json
 **/fsh-index.txt
+# IG Publisher helper scripts (not part of the repository, see README)
+_gencontinuous.*
+_genonce.*
+_updatePublisher.*
